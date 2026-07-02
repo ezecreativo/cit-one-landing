@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 type BrandProps = {
   href?: string;
@@ -6,18 +7,15 @@ type BrandProps = {
 
 export function Brand({ href = "#inicio" }: BrandProps) {
   return (
-    <Link href={href} className="inline-flex min-w-0 items-center gap-3">
-      <span className="grid size-14 shrink-0 place-items-center rounded-[18px] bg-ink text-2xl font-black text-white md:size-[52px] md:rounded-[14px]">
-        C
-      </span>
-      <span className="min-w-0">
-        <strong className="block text-[28px] font-black leading-none text-ink md:text-[17px]">
-          CIT
-        </strong>
-        <small className="mt-1 block whitespace-nowrap text-[18px] font-semibold leading-none text-body md:text-[13px]">
-          Consultores en IT
-        </small>
-      </span>
+    <Link href={href} className="inline-flex min-w-0 items-center" aria-label="CIT Consultores en IT">
+      <Image
+        src="/logo.svg"
+        alt="CIT Consultores en IT"
+        width={190}
+        height={63}
+        priority
+        className="h-[52px] w-auto max-w-[168px] md:h-[56px] md:max-w-[190px]"
+      />
     </Link>
   );
 }

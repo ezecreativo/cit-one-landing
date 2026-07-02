@@ -22,7 +22,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" className={dmSans.variable}>
-      <body className={dmSans.className}>{children}</body>
+      <body className={dmSans.className}>
+        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.__citInlineLoader=true;(function(){var s=document.createElement('script');s.src='/interactions.js?v=5';s.defer=true;document.head.appendChild(s);})();"
+          }}
+        />
+      </body>
     </html>
   );
 }

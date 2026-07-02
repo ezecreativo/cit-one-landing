@@ -9,6 +9,7 @@ type ModuleRowProps = {
 export function ModuleRow({ eyebrow, title, text, items, dark = false }: ModuleRowProps) {
   return (
     <article
+      data-reveal
       className={`grid gap-7 rounded-[28px] border p-7 shadow-soft lg:grid-cols-[minmax(0,0.8fr)_minmax(340px,1fr)] lg:gap-14 lg:rounded-[30px] lg:p-12 ${
         dark ? "border-ink bg-ink text-white" : "border-line bg-white text-ink"
       }`}

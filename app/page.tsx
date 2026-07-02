@@ -19,8 +19,8 @@ export default function Home() {
       <Header />
       <main id="inicio">
         <section className="px-4 pb-24 pt-16 md:px-8 md:pb-28 md:pt-[104px]">
-          <div className="mx-auto grid w-full max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(520px,1.05fr)] lg:gap-[76px]">
-            <div>
+          <div className="mx-auto grid w-full max-w-[1240px] items-center gap-12 lg:grid-cols-[minmax(420px,0.86fr)_minmax(0,1.14fr)] lg:gap-[64px]">
+            <div data-reveal="left">
               <SectionLabel>Nueva plataforma</SectionLabel>
               <h1 className="mt-11 text-[clamp(3.875rem,18vw,5.75rem)] font-black leading-[0.92] tracking-normal text-ink md:mt-9 md:text-[clamp(4.5rem,8vw,7.5rem)]">
                 Cit ONE
@@ -42,10 +42,24 @@ export default function Home() {
                 </Button>
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-y-3 text-lg font-bold text-body md:text-base">
-                <span className="size-[34px] rounded-full border-[3px] border-surface bg-brand" />
-                <span className="-ml-2 size-[34px] rounded-full border-[3px] border-surface bg-cyan" />
-                <span className="-ml-2 size-[34px] rounded-full border-[3px] border-surface bg-mint" />
-                <span className="-ml-2 mr-5 size-[34px] rounded-full border-[3px] border-surface bg-ink" />
+                <span
+                  className="relative size-[34px] overflow-hidden rounded-full border-[3px] border-surface bg-[linear-gradient(to_bottom,#74acdf_0_33%,#fff_33%_66%,#74acdf_66%_100%)]"
+                  aria-label="Argentina"
+                >
+                  <span className="absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f6b40e]" />
+                </span>
+                <span
+                  className="-ml-2 size-[34px] overflow-hidden rounded-full border-[3px] border-surface bg-[linear-gradient(to_bottom,#fcd116_0_50%,#003893_50%_75%,#ce1126_75%_100%)]"
+                  aria-label="Colombia"
+                />
+                <span
+                  className="-ml-2 size-[34px] overflow-hidden rounded-full border-[3px] border-surface bg-[linear-gradient(to_bottom,#aa151b_0_25%,#f1bf00_25%_75%,#aa151b_75%_100%)]"
+                  aria-label="España"
+                />
+                <span
+                  className="-ml-2 mr-5 size-[34px] overflow-hidden rounded-full border-[3px] border-surface bg-[linear-gradient(to_bottom,#002b7f_0_16%,#fff_16%_32%,#ce1126_32%_68%,#fff_68%_84%,#002b7f_84%_100%)]"
+                  aria-label="Costa Rica"
+                />
                 <span>+200 clientes confían en CIT</span>
               </div>
             </div>
@@ -70,13 +84,13 @@ export default function Home() {
               </p>
             </SectionHeading>
 
-            <div className="grid gap-7 lg:grid-cols-3">
+            <div className="grid gap-7 lg:grid-cols-3" data-reveal-group>
               {pillars.map((pillar) => (
                 <PillarCard key={pillar.number} {...pillar} />
               ))}
             </div>
 
-            <div className="mt-11 grid gap-3.5 sm:flex sm:justify-center">
+            <div className="mt-11 grid gap-3.5 sm:flex sm:justify-center" data-reveal>
               <Button href="/casos-de-exito/" className="w-full sm:w-auto">
                 Nuestros clientes
               </Button>
@@ -96,7 +110,7 @@ export default function Home() {
               </p>
             </SectionHeading>
 
-            <div className="grid gap-10">
+            <div className="grid gap-10" data-reveal-group>
               {modules.map((module) => (
                 <ModuleRow key={module.eyebrow} {...module} />
               ))}

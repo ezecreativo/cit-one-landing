@@ -7,7 +7,7 @@ type PillarCardProps = {
 
 export function PillarCard({ number, title, text, art }: PillarCardProps) {
   return (
-    <article className="rounded-[28px] border border-line bg-white p-7 shadow-soft">
+    <article className="rounded-[28px] border border-line bg-white p-7 shadow-soft" data-reveal>
       <Illustration type={art} />
       <span className="mb-7 grid size-[54px] place-items-center rounded-2xl bg-[#eaf4ff] text-[21px] font-black text-brand">
         {number}

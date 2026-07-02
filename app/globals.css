@@ -39,3 +39,81 @@ select {
 ::selection {
   background: rgba(11, 124, 244, 0.18);
 }
+
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 64px, 0) scale(0.975);
+  transition-duration: 1100ms;
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-ready [data-reveal="left"] {
+  transform: translate3d(-64px, 0, 0) scale(0.975);
+}
+
+.reveal-ready [data-reveal="right"] {
+  transform: translate3d(64px, 0, 0) scale(0.975);
+}
+
+.reveal-ready [data-reveal="fade"] {
+  transform: none;
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal-group] > [data-reveal]:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+[data-reveal-group] > [data-reveal]:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+[data-reveal-group] > [data-reveal]:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+[data-reveal-group] > [data-reveal]:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+[data-reveal-group] > [data-reveal]:nth-child(n + 6) {
+  transition-delay: 400ms;
+}
+
+.logo-marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+
+.logo-marquee-track {
+  --logo-half-gap: 0.5rem;
+  animation: logo-marquee 34s linear infinite;
+}
+
+@keyframes logo-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - var(--logo-half-gap)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .logo-marquee-track {
+    --logo-half-gap: 0.75rem;
+    animation-duration: 42s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+  }
+}

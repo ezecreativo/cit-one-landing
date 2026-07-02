@@ -3,7 +3,7 @@ import { SectionLabel } from "./SectionLabel";
 
 export function Methodology() {
   return (
-    <div className="rounded-[28px] border border-[#d3deec] bg-panel p-7 md:rounded-[34px] md:p-11">
+    <div className="rounded-[28px] border border-[#d3deec] bg-panel p-7 md:rounded-[34px] md:p-11" data-reveal>
       <div className="flex flex-col gap-8 border-b border-[#d3deec] pb-10 md:flex-row md:items-center md:justify-between">
         <div>
           <SectionLabel>Fast Deploy</SectionLabel>
@@ -28,9 +28,9 @@ export function Methodology() {
         </div>
       </div>
 
-      <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-4" data-reveal-group>
         {processSteps.map((step) => (
-          <article key={step.number} className="rounded-[22px] border border-line bg-white p-7">
+          <article key={step.number} className="rounded-[22px] border border-line bg-white p-7" data-reveal>
             <span className="text-sm font-black uppercase text-brand">{step.number}</span>
             <h4 className="mt-5 text-[26px] font-black leading-tight text-ink">{step.title}</h4>
             <p className="mt-3 text-[17px] leading-[1.55] text-body">{step.text}</p>

@@ -3,7 +3,7 @@ import { SectionLabel } from "./SectionLabel";
 
 export function FinalCta() {
   return (
-    <section className="grid gap-7 rounded-[28px] bg-[linear-gradient(100deg,#061d48,#0754b9_54%,#0b7cf4)] p-7 text-white shadow-cta md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:rounded-[34px] md:p-16">
+    <section className="grid gap-7 rounded-[28px] bg-[linear-gradient(100deg,#061d48,#0754b9_54%,#0b7cf4)] p-7 text-white shadow-cta md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:rounded-[34px] md:p-16" data-reveal>
       <div>
         <SectionLabel light>Empezá hoy</SectionLabel>
         <h2 className="mt-7 text-[37px] font-black leading-[1.04] md:text-[clamp(2.375rem,4.3vw,3.875rem)]">

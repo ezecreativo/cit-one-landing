@@ -1,7 +1,7 @@
 export const navigationItems = [
   { label: "Qué es", href: "#que-es" },
   { label: "Módulos", href: "#modulos" },
-  { label: "Resultados", href: "#resultados", featured: true },
+  { label: "Resultados", href: "#resultados" },
   { label: "Metodología", href: "#metodologia" }
 ];
 

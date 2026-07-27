@@ -1,11 +1,31 @@
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
 
 await rm("dist", { force: true, recursive: true });
 await mkdir("dist/server", { recursive: true });
 await cp("out", "dist/static", { recursive: true });
 await cp(".openai", "dist/.openai", { recursive: true });
 
-const worker = `const STATIC_ASSET_PREFIX = "/static";
+async function collectAssets(directory, base = directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const assets = {};
+
+  for (const entry of entries) {
+    const filePath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      Object.assign(assets, await collectAssets(filePath, base));
+      continue;
+    }
+
+    const relativePath = path.relative(base, filePath).split(path.sep).join("/");
+    assets[relativePath] = (await readFile(filePath)).toString("base64");
+  }
+
+  return assets;
+}
+
+const assets = await collectAssets("dist/static");
+const worker = `const ASSETS = ${JSON.stringify(assets)};
 
 const CONTENT_TYPES = {
   ".css": "text/css; charset=utf-8",
@@ -18,64 +38,51 @@ const CONTENT_TYPES = {
   ".webp": "image/webp"
 };
 
-function staticRequest(request, pathname) {
-  const url = new URL(request.url);
-  url.pathname = STATIC_ASSET_PREFIX + pathname;
-  return new Request(url, request);
-}
-
 function contentType(pathname) {
   const match = pathname.match(/\\.[^.]+$/);
   return match ? CONTENT_TYPES[match[0]] || "application/octet-stream" : "application/octet-stream";
 }
 
-async function serveStatic(request, env, pathname) {
-  if (env.ASSETS?.fetch) {
-    return env.ASSETS.fetch(staticRequest(request, pathname));
+function decodeBase64(value) {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
+}
+
+function candidatesFor(pathname) {
+  const cleanPath = decodeURIComponent(pathname).replace(/^\\//, "") || "index.html";
+  const candidates = [cleanPath];
+
+  if (!cleanPath.includes(".")) {
+    candidates.push(cleanPath + ".html");
+    candidates.push(cleanPath.replace(/\\/$/, "") + "/index.html");
   }
 
-  if (env.__STATIC_CONTENT?.get) {
-    const cleanPath = pathname.replace(/^\\//, "") || "index.html";
-    for (const key of ["static/" + cleanPath, cleanPath]) {
-      const body = await env.__STATIC_CONTENT.get(key, "stream");
-      if (body) {
-        return new Response(body, {
-          headers: {
-            "content-type": contentType(cleanPath),
-            "cache-control": cleanPath.endsWith(".html") ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable"
-          }
-        });
-      }
+  return candidates;
+}
+
+function assetResponse(request, key, body) {
+  return new Response(request.method === "HEAD" ? null : decodeBase64(body), {
+    headers: {
+      "content-type": contentType(key),
+      "cache-control": key.endsWith(".html") ? "public, max-age=0, must-revalidate" : "public, max-age=31536000, immutable"
     }
-  }
-
-  return new Response("Not found", { status: 404 });
+  });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
-    const pathname = url.pathname;
-
-    let response = await serveStatic(request, pathname);
-    if (response.status !== 404) {
-      return response;
-    }
-
-    if (!pathname.includes(".")) {
-      response = await serveStatic(request, pathname + ".html");
-      if (response.status !== 404) {
-        return response;
-      }
-
-      const routePath = pathname.endsWith("/") ? pathname + "index.html" : pathname + "/index.html";
-      response = await serveStatic(request, routePath);
-      if (response.status !== 404) {
-        return response;
+    for (const key of candidatesFor(url.pathname)) {
+      if (ASSETS[key]) {
+        return assetResponse(request, key, ASSETS[key]);
       }
     }
 
-    return serveStatic(request, "/index.html");
+    return assetResponse(request, "404.html", ASSETS["404.html"]);
   }
 };
 `;

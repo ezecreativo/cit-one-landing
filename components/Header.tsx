@@ -6,7 +6,19 @@ import { navigationItems } from "@/lib/content";
 import { Brand } from "./Brand";
 import { Button } from "./Button";
 
-export function Header() {
+type HeaderProps = {
+  items?: typeof navigationItems;
+  ctaHref?: string;
+  ctaLabel?: string;
+  brandHref?: string;
+};
+
+export function Header({
+  items = navigationItems,
+  ctaHref = "mailto:info@consultoresenit.com.ar",
+  ctaLabel = "Solicitar demo",
+  brandHref = "#inicio"
+}: HeaderProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -15,7 +27,7 @@ export function Header() {
         className="relative mx-auto grid min-h-[86px] w-full max-w-[1240px] grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-white/70 bg-white/68 px-4 py-3 shadow-nav backdrop-blur-2xl backdrop-saturate-150 lg:min-h-[72px] lg:grid-cols-[auto_1fr_auto] lg:px-3 lg:pl-5"
         aria-label="Principal"
       >
-        <Brand />
+        <Brand href={brandHref} />
 
         <button
           type="button"
@@ -38,7 +50,7 @@ export function Header() {
             open ? "grid" : "hidden lg:flex"
           }`}
         >
-          {navigationItems.map((item) => (
+          {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -50,8 +62,8 @@ export function Header() {
           ))}
         </div>
 
-        <Button href="mailto:info@consultoresenit.com.ar" className="hidden lg:inline-flex">
-          Solicitar demo
+        <Button href={ctaHref} className="hidden lg:inline-flex">
+          {ctaLabel}
         </Button>
       </nav>
     </header>

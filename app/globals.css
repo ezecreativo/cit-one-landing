@@ -13,13 +13,13 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #f5f7fb;
   color: #061d48;
 }
@@ -95,6 +95,33 @@ select {
   animation: logo-marquee 34s linear infinite;
 }
 
+.hero-gradient-motion {
+  pointer-events: none;
+  z-index: 0;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(11, 143, 206, 0.16) 26%, rgba(11, 124, 244, 0.38) 48%, rgba(36, 89, 216, 0.18) 68%, transparent 100%),
+    linear-gradient(210deg, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0.1) 42%, rgba(255, 255, 255, 0) 72%);
+  background-position: 0% 50%, 100% 50%;
+  background-size: 220% 220%, 180% 180%;
+  animation: hero-gradient-drift 18s ease-in-out infinite alternate;
+  opacity: 0.95;
+}
+
+.stack-card {
+  position: sticky;
+  top: calc(1rem + var(--stack-offset, 0px));
+}
+
+@keyframes hero-gradient-drift {
+  from {
+    background-position: 0% 50%, 100% 50%;
+  }
+
+  to {
+    background-position: 100% 50%, 0% 50%;
+  }
+}
+
 @keyframes logo-marquee {
   from {
     transform: translateX(0);
@@ -110,9 +137,17 @@ select {
     --logo-half-gap: 0.75rem;
     animation-duration: 42s;
   }
+
+  .stack-card {
+    top: calc(7rem + var(--stack-offset, 0px));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-gradient-motion {
+    animation: none;
+  }
+
   .logo-marquee-track {
     animation: none;
   }

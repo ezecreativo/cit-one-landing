@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LogoStrip } from "@/components/LogoStrip";
 import { SectionHeading } from "@/components/SectionHeading";
-import { SectionLabel } from "@/components/SectionLabel";
 
 const v2Navigation = [
   { label: "Incluye", href: "#incluye" },
@@ -16,21 +15,21 @@ const v2Navigation = [
 const promises = [
   {
     title: "Predecible",
-    text: "Sabés cuánto vas a gastar. Un abono fijo, dimensionado para tu empresa.",
-    image: "/stack-predecible.svg",
-    tags: ["Costo fijo", "Plan claro", "Sin sorpresas"]
+    text: "Sabés cuánto vas a invertir cada mes con un abono dimensionado según las necesidades de tu empresa.",
+    image: "/promise-predecible-v2.png",
+    tags: ["Costo mensual fijo", "Cobertura clara", "Sin gastos inesperados"]
   },
   {
     title: "Productivo",
-    text: "Tu operación no se frena. Todo funciona, y tu gente se dedica a lo que suma.",
-    image: "/stack-productivo.svg",
-    tags: ["Soporte diario", "Monitoreo", "Menos urgencias"]
+    text: "Reducimos interrupciones y resolvemos los problemas técnicos para que tu equipo pueda concentrarse en su trabajo.",
+    image: "/promise-productivo-v2.png",
+    tags: ["Soporte diario", "Monitoreo 24/7", "Menos interrupciones"]
   },
   {
     title: "Seguro",
-    text: "Tu información y tus equipos protegidos, cuidados de forma permanente.",
-    image: "/stack-seguro.svg",
-    tags: ["Protección", "Backup", "Continuidad"]
+    text: "Protegemos tus equipos, accesos e información con controles permanentes y respaldos gestionados.",
+    image: "/promise-seguro-v2.png",
+    tags: ["Ciberseguridad", "Backups", "Continuidad operativa"]
   }
 ];
 
@@ -167,22 +166,46 @@ const plans = [
 ];
 
 const metrics = [
-  { value: "70K+", label: "Tickets resueltos" },
-  { value: "500+", label: "Proyectos estratégicos completados" },
-  { value: "4000+", label: "Equipos gestionados a nivel global" },
+  { value: "+70K", label: "Tickets resueltos" },
+  { value: "+500", label: "Proyectos estratégicos completados" },
+  { value: "+4000", label: "Equipos gestionados a nivel global" },
   { value: "98%", label: "Satisfacción del cliente" },
   { value: "35%", label: "Reducción promedio de costos de IT" }
 ];
 
-const industries = [
-  "Agro y alimentación",
-  "Energía, petróleo y minería",
-  "Manufactura",
-  "Logística",
-  "Negocios inmobiliarios",
-  "Retail y venta minorista",
-  "Banca, finanzas y seguros",
-  "Servicios profesionales"
+const industryImages = [
+  {
+    title: "Agro y alimentación",
+    image: "/industry-agro-v2.png"
+  },
+  {
+    title: "Energía, petróleo y minería",
+    image: "/industry-energy-v2.png"
+  },
+  {
+    title: "Manufactura",
+    image: "/industry-logistics-v2.png"
+  },
+  {
+    title: "Logística",
+    image: "/industry-logistics-only-v2.png"
+  },
+  {
+    title: "Negocios inmobiliarios",
+    image: "/industry-real-estate-v2.png"
+  },
+  {
+    title: "Retail y venta minorista",
+    image: "/industry-retail-v2.png"
+  },
+  {
+    title: "Banca, finanzas y seguros",
+    image: "/industry-finance-v2.png"
+  },
+  {
+    title: "Servicios profesionales",
+    image: "/industry-professional-v2.png"
+  }
 ];
 
 export default function VersionTwo() {
@@ -194,47 +217,70 @@ export default function VersionTwo() {
         ctaHref="mailto:info@consultoresenit.com.ar?subject=Demo%20Cit%20ONE"
       />
       <main id="inicio">
-        <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#020d1b_0%,#061d48_52%,#0b7cf4_100%)] px-4 pb-24 pt-16 text-white md:px-8 md:pb-32 md:pt-[118px]">
-          <div className="hero-gradient-motion absolute inset-0" aria-hidden="true" />
-          <div className="relative z-10 mx-auto w-full max-w-[1240px]">
-            <div className="max-w-[860px]" data-reveal="left">
-              <SectionLabel light>Versión 2</SectionLabel>
-              <h1 className="mt-10 text-[clamp(3.625rem,16vw,6.9rem)] font-black leading-[0.92] tracking-normal">
-                CIT ONE
-              </h1>
-              <p className="mt-6 max-w-[760px] text-[30px] font-semibold leading-tight text-white md:text-[clamp(2.2rem,4vw,4.35rem)]">
-                Todo tu IT en un solo plan
-              </p>
-              <p className="mt-6 max-w-[720px] text-xl leading-[1.6] text-white/72 md:text-2xl md:leading-[1.55]">
-                Servicio, consultoría y ciberseguridad para tu empresa, con un equipo completo
-                que cuida tu operación todos los días.
-              </p>
-              <div className="mt-9 grid gap-3.5 sm:flex sm:flex-wrap">
-                <Button href="#planes" variant="invert" className="w-full sm:w-auto">
-                  Ver planes
-                </Button>
-                <Button href="#incluye" variant="ghost" className="w-full sm:w-auto">
-                  Qué incluye
-                </Button>
+        <section className="bg-surface px-4 pb-16 pt-6 md:px-8 md:pb-20 md:pt-[112px]">
+          <div className="mx-auto w-full max-w-[1320px]">
+            <div className="relative isolate min-h-[620px] overflow-hidden rounded-[34px] bg-ink px-5 py-10 text-white shadow-card md:min-h-[680px] md:rounded-[44px] md:px-12 md:py-16 lg:px-16 lg:py-20">
+              <Image
+                src="/hero-v2-consulting.png"
+                alt="Equipo de consultoría tecnológica reunido en una oficina"
+                fill
+                priority
+                className="absolute inset-0 -z-20 h-full w-full object-cover"
+                sizes="100vw"
+              />
+              <div
+                className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,13,27,0.94)_0%,rgba(3,20,44,0.88)_28%,rgba(3,20,44,0.46)_48%,rgba(3,20,44,0.12)_62%,rgba(3,20,44,0)_78%)]"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-[linear-gradient(0deg,rgba(2,13,27,0.42)_0%,rgba(2,13,27,0)_100%)]"
+                aria-hidden="true"
+              />
+              <div className="flex min-h-[540px] items-center md:min-h-[552px]">
+                <div className="max-w-[690px]" data-reveal="left">
+                  <h1 className="max-w-[690px] text-[clamp(2.25rem,4.1vw,4rem)] font-black leading-[1] tracking-normal">
+                    <strong className="block font-black text-brand">Menos problemas</strong>
+                    <strong className="block font-black">
+                      <em className="not-italic text-brand">de IT.</em> Más tiempo
+                    </strong>
+                    <strong className="block font-black">para tu negocio.</strong>
+                  </h1>
+                  <p className="mt-6 max-w-[650px] text-xl leading-[1.55] text-white/78 md:text-[22px] md:leading-[1.55]">
+                    Centralizamos el soporte, la infraestructura, la nube y la ciberseguridad de tu
+                    empresa en un único equipo, con monitoreo 24/7 y un costo mensual previsible.
+                  </p>
+                  <div className="mt-9 grid gap-3.5 sm:flex sm:flex-wrap">
+                    <Button
+                      href="https://wa.me/5493412801694?text=Hola%2C%20quiero%20hablar%20con%20un%20especialista%20sobre%20CIT%20ONE"
+                      variant="invert"
+                      className="w-full gap-2.5 sm:w-auto"
+                    >
+                      <WhatsAppIcon />
+                      Hablar con un especialista
+                    </Button>
+                    <Button href="#planes" variant="ghost" className="w-full sm:w-auto">
+                      Ver planes
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <LogoStrip />
+        <LogoStrip variant="partners" />
 
         <ExperienceSection />
 
         <section className="bg-white px-4 py-[72px] md:px-8 md:py-24">
           <div className="mx-auto w-full max-w-[1240px]">
-            <div className="max-w-[1120px]" data-reveal>
-              <SectionLabel>Todo tu IT en un solo plan</SectionLabel>
-              <h2 className="mt-7 text-[clamp(2.375rem,8vw,4.75rem)] font-black leading-[1.03] tracking-normal text-ink md:text-[clamp(2.75rem,5.2vw,4.75rem)]">
-                Todas tus necesidades de tecnología, en un solo plan
+            <div className="mx-auto max-w-[1040px] text-center" data-reveal>
+              <h2 className="text-[clamp(2.375rem,8vw,4.75rem)] font-black leading-[1.03] tracking-normal text-ink md:text-[clamp(2.75rem,5.2vw,4.75rem)]">
+                Menos urgencias. Más control. Un equipo que se ocupa.
               </h2>
-              <p className="mt-6 max-w-[900px] text-[19px] leading-[1.6] text-body md:text-xl md:leading-[1.65]">
-                Un plan simple, con servicio ilimitado y un costo fijo por mes. Sin proveedores
-                dispersos, sin facturas sorpresa, sin urgencias que frenen tu operación.
+              <p className="mx-auto mt-6 max-w-[760px] text-[19px] leading-[1.6] text-body md:text-xl md:leading-[1.65]">
+                Sabés cuánto vas a invertir cada mes con un abono dimensionado según las
+                necesidades de tu empresa.
               </p>
             </div>
 
@@ -250,13 +296,12 @@ export default function VersionTwo() {
                     } as CSSProperties
                   }
                 >
-                  <div className="overflow-hidden rounded-[26px] bg-white">
+                  <div className="relative min-h-[260px] overflow-hidden rounded-[26px] bg-white sm:min-h-[320px] md:min-h-[420px]">
                     <Image
                       src={promise.image}
                       alt={`Imagen de prueba para ${promise.title}`}
-                      width={960}
-                      height={720}
-                      className="h-full min-h-[230px] w-full object-cover sm:min-h-[280px] md:min-h-[390px]"
+                      fill
+                      className="h-full w-full object-cover object-center"
                       sizes="(min-width: 1024px) 42vw, 100vw"
                     />
                   </div>
@@ -286,7 +331,12 @@ export default function VersionTwo() {
 
         <section id="incluye" className="bg-surface px-4 py-[72px] md:px-8 md:py-28">
           <div className="mx-auto w-full max-w-[1240px]">
-            <SectionHeading kicker="Qué incluye" title="Todo lo que tu empresa necesita, en un solo lugar" wide>
+            <SectionHeading
+              kicker="Qué incluye"
+              title="Todo lo que tu empresa necesita, en un solo lugar"
+              wide
+              hideKicker
+            >
               <p>
                 CIT ONE ordena tus necesidades de tecnología bajo una cobertura rentable,
                 productiva y segura.
@@ -298,7 +348,7 @@ export default function VersionTwo() {
 
         <section className="bg-white px-4 py-[72px] md:px-8 md:py-28">
           <div className="mx-auto w-full max-w-[1240px]">
-            <SectionHeading kicker="Beneficios" title="Beneficios para tu empresa" wide>
+            <SectionHeading kicker="Beneficios" title="Beneficios para tu empresa" wide hideKicker>
               <p>
                 CIT ONE reduce urgencias, centraliza proveedores y protege información crítica
                 con una operación mensual previsible.
@@ -310,7 +360,7 @@ export default function VersionTwo() {
 
         <section id="planes" className="bg-surface px-4 py-[72px] md:px-8 md:py-28">
           <div className="mx-auto w-full max-w-[1240px]">
-            <SectionHeading kicker="Planes" title="Un plan que crece con vos" wide>
+            <SectionHeading kicker="Planes" title="Un plan que crece con vos" wide hideKicker>
               <p>
                 Empezás por lo esencial y sumás cobertura cuando tu empresa lo necesita. Cada plan
                 incluye todo lo del anterior.
@@ -404,11 +454,33 @@ function NumberedList({
   );
 }
 
+function WhatsAppIcon() {
+  return (
+    <svg
+      className="size-5 shrink-0"
+      viewBox="0 0 32 32"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M16.02 3.2A12.66 12.66 0 0 0 5.1 22.27L3.5 28.8l6.68-1.56A12.65 12.65 0 1 0 16.02 3.2Zm0 22.98a10.28 10.28 0 0 1-5.24-1.43l-.38-.22-3.96.93.95-3.86-.25-.4a10.28 10.28 0 1 1 8.88 4.98Zm5.64-7.7c-.31-.16-1.83-.9-2.11-1-.28-.11-.49-.16-.7.16-.2.3-.8 1-.98 1.2-.18.2-.36.23-.67.08-.31-.16-1.31-.49-2.5-1.54-.92-.82-1.55-1.84-1.73-2.15-.18-.31-.02-.48.14-.63.14-.14.31-.36.47-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.68-.95-2.3-.25-.6-.5-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.08 1.05-1.08 2.57s1.1 2.98 1.26 3.19c.16.2 2.17 3.31 5.25 4.64.73.32 1.3.51 1.75.65.73.23 1.4.2 1.93.12.59-.09 1.83-.75 2.09-1.47.26-.72.26-1.34.18-1.47-.08-.13-.28-.2-.59-.36Z" />
+    </svg>
+  );
+}
+
 function ExperienceSection() {
   return (
     <section id="experiencia" className="bg-white px-4 py-[72px] md:px-8 md:py-28">
       <div className="mx-auto w-full max-w-[1240px]">
-        <SectionHeading kicker="Nuestra experiencia" title="Un respaldo que da tranquilidad" />
+        <SectionHeading
+          kicker="Nuestra experiencia"
+          title="Resultados que respaldan nuestro trabajo"
+          hideKicker
+        >
+          <p>
+            Desde 2007 ayudamos a empresas de diferentes industrias a gestionar su tecnología,
+            proteger su información y mejorar su operación.
+          </p>
+        </SectionHeading>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5 md:gap-0" data-reveal-group>
           {metrics.map((metric) => (
             <article
@@ -425,22 +497,34 @@ function ExperienceSection() {
             </article>
           ))}
         </div>
-        <h3 className="mt-16 text-[26px] font-black text-ink md:text-[32px]" data-reveal>
-          Empresas de todos los rubros confían en nosotros
-        </h3>
-        <div className="mt-7 grid gap-x-16 md:grid-cols-2" data-reveal-group>
-          {industries.map((industry) => (
-            <div
-              key={industry}
-              className="flex min-h-[72px] items-center border-b border-line text-xl text-body"
-              data-reveal
-            >
-              <i className="mr-4 text-3xl not-italic leading-none text-cyan" aria-hidden="true">
-                •
-              </i>
-              {industry}
-            </div>
-          ))}
+        <div className="mt-16">
+          <h3 className="text-[26px] font-black text-ink md:text-[32px]" data-reveal>
+            Experiencia en diferentes industrias
+          </h3>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+            {industryImages.map((item) => (
+              <article
+                key={item.title}
+                className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-ink shadow-soft"
+                data-reveal
+              >
+                <Image
+                  src={item.image}
+                  alt={`Imagen de ${item.title}`}
+                  fill
+                  className="h-full w-full object-cover object-center"
+                  sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+                />
+                <div
+                  className="absolute inset-x-0 bottom-0 h-2/3 bg-[linear-gradient(0deg,rgba(2,13,27,0.72)_0%,rgba(2,13,27,0.32)_48%,rgba(2,13,27,0)_100%)]"
+                  aria-hidden="true"
+                />
+                <strong className="absolute bottom-4 left-5 right-5 text-[18px] font-black leading-tight text-white">
+                  {item.title}
+                </strong>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

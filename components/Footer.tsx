@@ -30,7 +30,7 @@ export function Footer() {
       </div>
 
       <div className="mx-auto mt-14 flex w-full max-w-[1240px] flex-col gap-4 border-t border-line px-4 pt-8 text-body md:flex-row md:justify-between md:px-8">
-        <span>© 2026 Consultores en IT. Todos los derechos reservados.</span>
+        <p>© 2026 Consultores en IT. Todos los derechos reservados.</p>
         <strong className="text-ink">Optimizamos tu presente, multiplicamos tu futuro.</strong>
       </div>
     </footer>

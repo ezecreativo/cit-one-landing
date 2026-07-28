@@ -36,12 +36,12 @@ export function Header({
           className="grid size-[68px] place-items-center rounded-full bg-ink text-white transition hover:bg-brand lg:hidden"
           onClick={() => setOpen((current) => !current)}
         >
-          <span className="sr-only">Abrir menú</span>
-          <span className="relative h-5 w-6">
-            <span className="absolute left-0 top-0 h-0.5 w-6 rounded bg-white" />
-            <span className="absolute left-0 top-2.5 h-0.5 w-6 rounded bg-white" />
-            <span className="absolute bottom-0 left-0 h-0.5 w-6 rounded bg-white" />
-          </span>
+          <p className="sr-only">Abrir menú</p>
+          <i className="relative h-5 w-6" aria-hidden="true">
+            <i className="absolute left-0 top-0 h-0.5 w-6 rounded bg-white" />
+            <i className="absolute left-0 top-2.5 h-0.5 w-6 rounded bg-white" />
+            <i className="absolute bottom-0 left-0 h-0.5 w-6 rounded bg-white" />
+          </i>
         </button>
 
         <div

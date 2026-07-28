@@ -21,8 +21,8 @@ export function LogoStrip() {
               aria-hidden={index >= clientLogos.length}
               className="grid min-h-[86px] w-[160px] shrink-0 place-items-center rounded-[22px] border border-line bg-white px-3 text-center text-sm font-black uppercase text-body md:min-h-[72px] md:w-[136px] md:rounded-[18px] md:text-[13px]"
             >
-              <span className="hidden md:inline">{logo}</span>
-              <span className="md:hidden">Logo {String((index % clientLogos.length) + 1).padStart(2, "0")}</span>
+              <p className="hidden md:block">{logo}</p>
+              <p className="md:hidden">Logo {String((index % clientLogos.length) + 1).padStart(2, "0")}</p>
             </div>
           ))}
           </div>

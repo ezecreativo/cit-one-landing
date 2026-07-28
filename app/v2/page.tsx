@@ -269,12 +269,12 @@ export default function VersionTwo() {
                     </p>
                     <div className="mt-8 flex flex-wrap gap-3">
                       {promise.tags.map((tag) => (
-                        <span
+                        <div
                           key={tag}
                           className="rounded-full border border-line bg-white px-4 py-2 text-sm font-black text-ink shadow-soft"
                         >
                           {tag}
-                        </span>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -383,13 +383,13 @@ function NumberedList({
           className="grid gap-4 md:grid-cols-[150px_1fr] md:items-start"
           data-reveal
         >
-          <span
+          <strong
             className={`text-[64px] font-black leading-none md:text-[86px] ${
               dark ? "text-white/18" : "text-[#e8edf4]"
             }`}
           >
             {String(index + 1).padStart(2, "0")}
-          </span>
+          </strong>
           <div className="border-l-4 border-cyan pl-5">
             <h3 className={`text-[24px] font-black leading-tight ${dark ? "text-white" : "text-ink"}`}>
               {item.title}
@@ -419,9 +419,9 @@ function ExperienceSection() {
               <strong className="block text-[42px] font-black leading-none text-brand sm:text-[48px] md:text-[clamp(2.35rem,4.25vw,3.85rem)]">
                 {metric.value}
               </strong>
-              <span className="mt-4 block text-base font-semibold leading-tight text-body sm:text-lg md:text-[17px] lg:text-lg">
+              <p className="mt-4 text-base font-semibold leading-tight text-body sm:text-lg md:text-[17px] lg:text-lg">
                 {metric.label}
-              </span>
+              </p>
             </article>
           ))}
         </div>
@@ -435,7 +435,9 @@ function ExperienceSection() {
               className="flex min-h-[72px] items-center border-b border-line text-xl text-body"
               data-reveal
             >
-              <span className="mr-4 text-3xl leading-none text-cyan">•</span>
+              <i className="mr-4 text-3xl not-italic leading-none text-cyan" aria-hidden="true">
+                •
+              </i>
               {industry}
             </div>
           ))}
@@ -510,8 +512,10 @@ function PlanCard({
       <ul className="mt-7 grid gap-4 text-lg leading-[1.42] text-body">
         {items.map((item) => (
           <li key={item} className="grid grid-cols-[18px_1fr] gap-3">
-            <span className="pt-0.5 text-xl leading-none text-cyan">•</span>
-            <span>{item}</span>
+            <i className="pt-0.5 text-xl not-italic leading-none text-cyan" aria-hidden="true">
+              •
+            </i>
+            <p>{item}</p>
           </li>
         ))}
       </ul>
@@ -525,24 +529,30 @@ function IconGlyph({ type }: { type: string }) {
   const cloud = type.includes("cloud");
 
   return (
-    <span className="relative grid size-[58px] place-items-center rounded-[14px] border-2 border-brand text-brand">
+    <div className="relative grid size-[58px] place-items-center rounded-[14px] border-2 border-brand text-brand">
       {bars ? (
-        <span className="flex h-8 items-end gap-1.5">
-          <span className="h-2 w-1.5 rounded-full bg-brand" />
-          <span className="h-4 w-1.5 rounded-full bg-brand" />
-          <span className="h-6 w-1.5 rounded-full bg-brand" />
-          <span className="h-8 w-1.5 rounded-full bg-brand" />
-        </span>
+        <i className="flex h-8 items-end gap-1.5" aria-hidden="true">
+          <i className="h-2 w-1.5 rounded-full bg-brand" />
+          <i className="h-4 w-1.5 rounded-full bg-brand" />
+          <i className="h-6 w-1.5 rounded-full bg-brand" />
+          <i className="h-8 w-1.5 rounded-full bg-brand" />
+        </i>
       ) : shield ? (
-        <span className="grid size-8 place-items-center rounded-[50%_50%_45%_45%] border-2 border-brand [clip-path:polygon(50%_0,88%_18%,78%_84%,50%_100%,22%_84%,12%_18%)]">
-          <span className="size-2 rounded-full bg-brand" />
-        </span>
+        <i
+          className="grid size-8 place-items-center rounded-[50%_50%_45%_45%] border-2 border-brand [clip-path:polygon(50%_0,88%_18%,78%_84%,50%_100%,22%_84%,12%_18%)]"
+          aria-hidden="true"
+        >
+          <i className="size-2 rounded-full bg-brand" />
+        </i>
       ) : cloud ? (
-        <span className="h-4 w-8 rounded-full border-2 border-brand before:absolute before:left-[18px] before:top-[18px] before:size-4 before:rounded-full before:border-2 before:border-brand before:bg-white after:absolute after:left-[27px] after:top-[14px] after:size-5 after:rounded-full after:border-2 after:border-brand after:bg-white" />
+        <i
+          className="h-4 w-8 rounded-full border-2 border-brand before:absolute before:left-[18px] before:top-[18px] before:size-4 before:rounded-full before:border-2 before:border-brand before:bg-white after:absolute after:left-[27px] after:top-[14px] after:size-5 after:rounded-full after:border-2 after:border-brand after:bg-white"
+          aria-hidden="true"
+        />
       ) : (
-        <span className="text-2xl font-black leading-none">{glyphFor(type)}</span>
+        <strong className="text-2xl font-black leading-none">{glyphFor(type)}</strong>
       )}
-    </span>
+    </div>
   );
 }
 
@@ -565,32 +575,32 @@ function glyphFor(type: string) {
 function CircuitBackground({ light = false }: { light?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <span
+      <i
         className={`absolute left-[-8%] top-[14%] hidden h-px w-[70%] md:block ${
           light ? "bg-white/16" : "bg-[#d8ecfb]"
         }`}
       />
-      <span
+      <i
         className={`absolute right-[-10%] top-[25%] h-px w-[65%] ${
           light ? "bg-white/14" : "bg-[#d8ecfb]"
         }`}
       />
-      <span
+      <i
         className={`absolute bottom-[20%] left-[-8%] h-px w-[92%] ${
           light ? "bg-white/14" : "bg-[#d8ecfb]"
         }`}
       />
-      <span
+      <i
         className={`absolute left-[20%] top-[13%] hidden size-14 rounded-full border md:block ${
           light ? "border-white/14" : "border-[#d8ecfb]"
         }`}
       />
-      <span
+      <i
         className={`absolute right-[17%] top-[18%] size-11 rounded-full border ${
           light ? "border-white/14" : "border-[#d8ecfb]"
         }`}
       />
-      <span
+      <i
         className={`absolute bottom-[18%] right-[25%] size-3 rounded-full ${
           light ? "bg-white/14" : "bg-[#d8ecfb]"
         }`}
